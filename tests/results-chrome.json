@@ -1,0 +1,382 @@
+{
+  "browser": "chrome",
+  "version": "153.0.8010.12",
+  "results": [
+    {
+      "id": 1,
+      "area": "Workflow",
+      "name": "Choose package pre-selects it in the form",
+      "expected": "Package select = 2",
+      "actual": "select=2",
+      "pass": true
+    },
+    {
+      "id": 2,
+      "area": "Workflow",
+      "name": "Submit valid form shows ticket with S-001, details, status, total",
+      "expected": "S-001, Waiting, PHP 1596",
+      "actual": "You are in the queue! |  | Queue number: S-001 |  | Name: Juan Dela Cruz | Phone: 09171234567 |  | Guests: 4 | Package: Pork and Beef |  | Estimated total: PHP 1596 (simulated) |  | Status: Waiting | Groups ahead: 0 |  | Saved on 11/27/2026, 6:35:17 PM",
+      "pass": true
+    },
+    {
+      "id": 3,
+      "area": "Validation",
+      "name": "Submit empty form",
+      "expected": "Error under name, phone, package",
+      "actual": "Please enter your name. | Please enter your phone number. | Please choose a package.",
+      "pass": true
+    },
+    {
+      "id": 4,
+      "area": "Validation",
+      "name": "Phone \"123\"",
+      "expected": "\"Phone must be exactly 11 digits.\"",
+      "actual": "Phone must be exactly 11 digits.",
+      "pass": true
+    },
+    {
+      "id": 5,
+      "area": "Validation",
+      "name": "Phone not starting with 09",
+      "expected": "\"Phone must start with 09.\"",
+      "actual": "Phone must start with 09.",
+      "pass": true
+    },
+    {
+      "id": 6,
+      "area": "Validation",
+      "name": "Phone with letters",
+      "expected": "digits-only error",
+      "actual": "Phone must contain digits only (no spaces or letters).",
+      "pass": true
+    },
+    {
+      "id": 7,
+      "area": "Validation",
+      "name": "Guests 0, 11, 2.5, empty",
+      "expected": "Guests error each time",
+      "actual": "0=>Guests must be from 1 to 10. ; 11=>Guests must be from 1 to 10. ; 2.5=>Guests must be a whole number (no decimals). ; =>Please enter the number of guests.",
+      "pass": true
+    },
+    {
+      "id": 8,
+      "area": "Validation",
+      "name": "Invalid name \"A1<b>\"",
+      "expected": "Name error",
+      "actual": "Name can only use letters, spaces, . ' and -.",
+      "pass": true
+    },
+    {
+      "id": 9,
+      "area": "Validation",
+      "name": "Count of saved records after all invalid attempts",
+      "expected": "1 record only",
+      "actual": "1",
+      "pass": true
+    },
+    {
+      "id": 10,
+      "area": "Business rule",
+      "name": "Same phone twice while Waiting",
+      "expected": "Duplicate-phone error",
+      "actual": "This phone number is already waiting in the queue.",
+      "pass": true
+    },
+    {
+      "id": 11,
+      "area": "Business rule",
+      "name": "Queue numbers are sequential and unique",
+      "expected": "S-001..S-004",
+      "actual": "S-001,S-002,S-003,S-004",
+      "pass": true
+    },
+    {
+      "id": 12,
+      "area": "Validation",
+      "name": "HTML typed in the name field",
+      "expected": "Rejected (letters only) - nothing injected",
+      "actual": "Name can only use letters, spaces, . ' and -.",
+      "pass": true
+    },
+    {
+      "id": 13,
+      "area": "Records",
+      "name": "Edit loads record into form",
+      "expected": "Name=Maria Santos, button \"Save Changes\"",
+      "actual": "Maria Santos / Save Changes",
+      "pass": true
+    },
+    {
+      "id": 14,
+      "area": "Records",
+      "name": "Save edited record (name, guests, total recalculated)",
+      "expected": "S-002: Maria L. Santos, 3 guests, PHP 897, still Waiting",
+      "actual": "{\"n\":\"Maria L. Santos\",\"g\":3,\"t\":897,\"s\":\"Waiting\"}",
+      "pass": true
+    },
+    {
+      "id": 15,
+      "area": "Business rule",
+      "name": "Edit to a phone already used by another Waiting group",
+      "expected": "Duplicate-phone error",
+      "actual": "This phone number is already waiting in the queue.",
+      "pass": true
+    },
+    {
+      "id": 16,
+      "area": "Records",
+      "name": "Cancel Editing resets the form",
+      "expected": "Heading \"New queue request\"",
+      "actual": "New queue request",
+      "pass": true
+    },
+    {
+      "id": 17,
+      "area": "Business rule",
+      "name": "Group of 10 can only use T7",
+      "expected": "Only T7 offered",
+      "actual": "T7 (10 seats)",
+      "pass": true
+    },
+    {
+      "id": 18,
+      "area": "Business rule",
+      "name": "Group of 6 only sees T5-T7",
+      "expected": "T5, T6, T7",
+      "actual": "T5 (6 seats),T6 (6 seats),T7 (10 seats)",
+      "pass": true
+    },
+    {
+      "id": 19,
+      "area": "Records",
+      "name": "Seat Group S-001 at T1 (status update)",
+      "expected": "S-001 Seated at T1; board shows Taken",
+      "actual": "T1 4 seats Taken: S-001 T2 4 seats Free T3 4 seats Free T4 4",
+      "pass": true
+    },
+    {
+      "id": 20,
+      "area": "Business rule",
+      "name": "Taken table T1 is no longer offered",
+      "expected": "T1 missing from dropdown",
+      "actual": "T2 (4 seats),T3 (4 seats),T4 (4 seats),T5 (6 seats),T6 (6 seats),T7 (10 seats)",
+      "pass": true
+    },
+    {
+      "id": 21,
+      "area": "Business rule",
+      "name": "Force-seat second group at taken T1 (code level)",
+      "expected": "Rejected, S-002 stays Waiting",
+      "actual": "Waiting",
+      "pass": true
+    },
+    {
+      "id": 22,
+      "area": "Business rule",
+      "name": "Force-seat 10 guests at 4-seat table (code level)",
+      "expected": "Rejected, stays Waiting",
+      "actual": "Waiting",
+      "pass": true
+    },
+    {
+      "id": 23,
+      "area": "Business rule",
+      "name": "Skip Waiting -> Completed (code level)",
+      "expected": "Rejected, stays Waiting",
+      "actual": "Waiting",
+      "pass": true
+    },
+    {
+      "id": 24,
+      "area": "Records",
+      "name": "Call Next Group seats first waiting group (S-002) on first fitting free table",
+      "expected": "S-002 at T2",
+      "actual": "S-001 at table T1  Juan Dela Cruz | 4 guests  Mark Done Cancel Queue S-002 at table T2  Maria L. Santos | 3 guests  Mark Done Cancel Queue",
+      "pass": true
+    },
+    {
+      "id": 25,
+      "area": "Records",
+      "name": "Mark Done frees the table and sets Completed",
+      "expected": "T1 Free, S-001 Completed",
+      "actual": "T1 4 seats Free T2 4 seats",
+      "pass": true
+    },
+    {
+      "id": 26,
+      "area": "Records",
+      "name": "Cancel Queue, press Cancel on prompt",
+      "expected": "Record stays Waiting",
+      "actual": "Waiting",
+      "pass": true
+    },
+    {
+      "id": 27,
+      "area": "Records",
+      "name": "Cancel Queue, press OK",
+      "expected": "S-003 Cancelled",
+      "actual": "Cancelled",
+      "pass": true
+    },
+    {
+      "id": 28,
+      "area": "Records",
+      "name": "Completed/Cancelled records only appear in All Records with Delete (no Edit)",
+      "expected": "S-001 row has no Edit button",
+      "actual": "0",
+      "pass": true
+    },
+    {
+      "id": 29,
+      "area": "Records",
+      "name": "Search by name \"pedro\"",
+      "expected": "1 row (Pedro Reyes)",
+      "actual": "1",
+      "pass": true
+    },
+    {
+      "id": 30,
+      "area": "Records",
+      "name": "Search by phone \"0917\"",
+      "expected": "S-001 row",
+      "actual": "S-001 Juan Dela Cruz 091712345",
+      "pass": true
+    },
+    {
+      "id": 31,
+      "area": "Records",
+      "name": "Search \"zzz\" (empty result feedback)",
+      "expected": "\"No records match your search or filter.\"",
+      "actual": "No records match your search or filter.",
+      "pass": true
+    },
+    {
+      "id": 32,
+      "area": "Records",
+      "name": "Filter status = Cancelled",
+      "expected": "Only cancelled rows",
+      "actual": "1 row(s)",
+      "pass": true
+    },
+    {
+      "id": 33,
+      "area": "Records",
+      "name": "Delete, press Cancel on prompt",
+      "expected": "Record stays",
+      "actual": "count 4 -> 4",
+      "pass": true
+    },
+    {
+      "id": 34,
+      "area": "Records",
+      "name": "Delete, press OK",
+      "expected": "Record removed",
+      "actual": "count 4 -> 3",
+      "pass": true
+    },
+    {
+      "id": 35,
+      "area": "Business rule",
+      "name": "Queue number of a deleted record (newest, S-004) is not reused",
+      "expected": "New record is S-005",
+      "actual": "S-005",
+      "pass": true
+    },
+    {
+      "id": 36,
+      "area": "Records",
+      "name": "Export JSON downloads a file",
+      "expected": "queue-records.json",
+      "actual": "queue-records.json",
+      "pass": true
+    },
+    {
+      "id": 37,
+      "area": "Persistence",
+      "name": "Refresh the page",
+      "expected": "Same records, statuses, tables",
+      "actual": "identical=true",
+      "pass": true
+    },
+    {
+      "id": 38,
+      "area": "Persistence",
+      "name": "Dashboard numbers after refresh",
+      "expected": "Waiting/free tables match records",
+      "actual": "1 waiting, 6 free",
+      "pass": true
+    },
+    {
+      "id": 39,
+      "area": "Persistence",
+      "name": "Corrupted localStorage (4 variants)",
+      "expected": "Page loads, bad data dropped/repaired, no crash",
+      "actual": "not JSON text => 0 records ; JSON but not an array => 0 records ; array with bad items => 1 records ; two seated at same table => 2 records",
+      "pass": true
+    },
+    {
+      "id": 40,
+      "area": "Records",
+      "name": "Empty state with no records",
+      "expected": "\"No queue records yet...\"",
+      "actual": "No queue records yet. Join the queue to create one.",
+      "pass": true
+    },
+    {
+      "id": 41,
+      "area": "Accessibility",
+      "name": "Every input/select has a label",
+      "expected": "none unlabeled",
+      "actual": "none",
+      "pass": true
+    },
+    {
+      "id": 42,
+      "area": "Accessibility",
+      "name": "Keyboard focus outline visible on form field",
+      "expected": "outline-style solid",
+      "actual": "solid",
+      "pass": true
+    },
+    {
+      "id": 43,
+      "area": "Responsive",
+      "name": "desktop 1366px: no page-level horizontal scroll",
+      "expected": "overflow 0px",
+      "actual": "0px",
+      "pass": true
+    },
+    {
+      "id": 44,
+      "area": "Responsive",
+      "name": "tablet 820px: no page-level horizontal scroll",
+      "expected": "overflow 0px",
+      "actual": "0px",
+      "pass": true
+    },
+    {
+      "id": 45,
+      "area": "Responsive",
+      "name": "mobile 390px: no page-level horizontal scroll",
+      "expected": "overflow 0px",
+      "actual": "0px",
+      "pass": true
+    },
+    {
+      "id": 46,
+      "area": "Debugging",
+      "name": "Console errors, failed requests / missing assets during the whole run",
+      "expected": "0 errors, 0 failed requests",
+      "actual": "0 console errors, 0 failed requests",
+      "pass": true
+    },
+    {
+      "id": 47,
+      "area": "Debugging",
+      "name": "Broken images and broken in-page links",
+      "expected": "none",
+      "actual": "images: none; links: none",
+      "pass": true
+    }
+  ]
+}
